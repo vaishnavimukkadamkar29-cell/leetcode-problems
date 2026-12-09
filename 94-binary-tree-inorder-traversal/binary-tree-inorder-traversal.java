@@ -15,28 +15,18 @@
  */
 class Solution {
     public List<Integer> inorderTraversal(TreeNode root) {
-        ArrayList<Integer> result=new ArrayList<>();
-        Stack<TreeNode> stack = new Stack<>();
-        TreeNode curr=root;
-        while(curr!=null || !stack.isEmpty())
+        List<Integer> ans=new ArrayList<>();
+        helper(root,ans);
+        return ans;
+    }
+    public void helper(TreeNode root,List<Integer> ans)
+    {
+        if(root==null)
         {
-            if(curr!=null)
-            {
-            stack.push(curr);
-            curr=curr.left;
-            }
-            else{
-                TreeNode popped_Node=stack.pop();
-                result.add(popped_Node.val);
-                curr=popped_Node.right;
-            }
+            return;
         }
-        return result;
-
-
-
-
-
-        
+        helper(root.left,ans);
+        ans.add(root.val);
+        helper(root.right,ans);
     }
 }
