@@ -2,15 +2,15 @@ class Solution {
     public long appealSum(String s) {
         int n=s.length();
         long ans=0;
-        HashMap<Character,Integer> lastSeen=new HashMap<>();
+        int[] lastSeen=new int[26];
+        Arrays.fill(lastSeen,-1);
         for(int i=0;i<n;i++)
         {
-            char ch=s.charAt(i);
-            long prevIndex=lastSeen.getOrDefault(ch,-1);
-            long leftchoice=i-prevIndex;
+            int index=s.charAt(i)-'a';
+            long leftchoice=i-lastSeen[index];
             long rightchoice=n-i;
             ans=ans+(leftchoice*rightchoice);
-            lastSeen.put(ch,i);
+            lastSeen[index]=i;
             
         }
         return ans;
